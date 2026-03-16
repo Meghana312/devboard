@@ -1,4 +1,4 @@
-# DevBoard — Full Stack Project Management Application
+# DevBoard - Full Stack Project Management Application
 
 A Jira/ADO-style project management application built from scratch with a drag-and-drop Kanban board, real-time comments, JWT authentication, and a role-based user system.
 
