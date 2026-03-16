@@ -1,0 +1,683 @@
+// Global Styles - SCSS
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+// ===== VARIABLES =====
+
+// Colors
+$color-dark-1: #312C51;
+$color-dark-2: #48426D;
+$color-peach: #F0C38E;
+$color-salmon: #F1AA9B;
+$color-text: #F5F0FF;
+$color-text-dim: #B8B0D8;
+$color-border: #6B6486;
+$color-lavender: #B19CD9;
+$color-lavender-light: #D4B5F0;
+$color-yellow: #FFD970;
+$color-success: #4CAF50;
+$color-error: #F44336;
+$color-warning: #FF9800;
+$color-info: #2196F3;
+
+// Typography
+$font-family-primary: 'Nunito', sans-serif;
+$font-size-xs: 0.75rem;
+$font-size-sm: 0.875rem;
+$font-size-base: 1rem;
+$font-size-lg: 1.125rem;
+$font-size-xl: 1.25rem;
+$font-size-2xl: 1.5rem;
+$font-size-3xl: 1.875rem;
+$font-size-4xl: 2.25rem;
+
+$font-weight-normal: 400;
+$font-weight-semi-bold: 600;
+$font-weight-bold: 700;
+
+// Spacing
+$spacing-xs: 0.25rem;
+$spacing-sm: 0.5rem;
+$spacing-md: 1rem;
+$spacing-lg: 1.5rem;
+$spacing-xl: 2rem;
+$spacing-2xl: 3rem;
+$spacing-3xl: 4rem;
+
+// Border Radius
+$border-radius-sm: 0.25rem;
+$border-radius-md: 0.5rem;
+$border-radius-lg: 0.75rem;
+$border-radius-xl: 1rem;
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 300ms ease-in-out;
+$transition-slow: 500ms ease-in-out;
+
+// Z-Index
+$z-navbar: 100;
+$z-sidebar: 90;
+$z-modal: 200;
+$z-dropdown: 150;
+
+// ===== MIXINS =====
+
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin card-base {
+  background-color: $color-dark-2;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+}
+
+@mixin button-primary {
+  background-color: $color-lavender;
+  color: $color-text;
+  font-weight: $font-weight-bold;
+  border: none;
+  border-radius: $border-radius-md;
+  padding: $spacing-sm $spacing-lg;
+  cursor: pointer;
+  transition: all $transition-normal;
+
+  &:hover {
+    background-color: $color-lavender-light;
+    box-shadow: 0 4px 12px rgba(177, 156, 217, 0.4);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-outline {
+  background-color: transparent;
+  color: $color-lavender;
+  border: 2px solid $color-lavender;
+  font-weight: $font-weight-bold;
+  border-radius: $border-radius-md;
+  padding: $spacing-sm $spacing-lg;
+  cursor: pointer;
+  transition: all $transition-normal;
+
+  &:hover {
+    background-color: $color-lavender;
+    color: $color-text;
+    box-shadow: 0 4px 12px rgba(177, 156, 217, 0.4);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin responsive-mobile {
+  @media (max-width: 640px) {
+    @content;
+  }
+}
+
+@mixin responsive-tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin responsive-desktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+// ===== GLOBAL STYLES =====
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-family-primary;
+  background-color: $color-dark-1;
+  color: $color-text;
+  line-height: 1.5;
+}
+
+main {
+  min-height: 100vh;
+}
+
+// ===== TYPOGRAPHY =====
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: $font-weight-bold;
+  color: $color-text;
+  margin-bottom: $spacing-md;
+}
+
+h1 {
+  font-size: $font-size-4xl;
+}
+
+h2 {
+  font-size: $font-size-3xl;
+}
+
+h3 {
+  font-size: $font-size-2xl;
+}
+
+h4 {
+  font-size: $font-size-xl;
+}
+
+h5 {
+  font-size: $font-size-lg;
+}
+
+h6 {
+  font-size: $font-size-base;
+}
+
+p {
+  color: $color-text-dim;
+  margin-bottom: $spacing-md;
+}
+
+a {
+  color: $color-lavender;
+  text-decoration: none;
+  transition: color $transition-normal;
+
+  &:hover {
+    color: $color-lavender-light;
+  }
+}
+
+// ===== SCROLLBAR =====
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: $color-dark-2;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: $color-border;
+  border-radius: $border-radius-md;
+
+  &:hover {
+    background-color: $color-lavender;
+  }
+}
+
+// Firefox
+* {
+  scrollbar-color: $color-border $color-dark-2;
+  scrollbar-width: thin;
+}
+
+// ===== COMPONENT OVERRIDES =====
+
+// MUI Overrides
+.MuiAppBar-root {
+  background-color: $color-dark-2 !important;
+  border-bottom: 1px solid $color-border !important;
+}
+
+.MuiPaper-root {
+  background-color: $color-dark-2 !important;
+}
+
+.MuiButton-contained {
+  @include button-primary;
+}
+
+.MuiButton-outlined {
+  @include button-outline;
+}
+
+.MuiTextField-root {
+  .MuiOutlinedInput-root {
+    color: $color-text;
+  }
+
+  .MuiInputBase-input {
+    color: $color-text;
+  }
+
+  .MuiOutlinedInput-notchedOutline {
+    border-color: $color-border;
+  }
+
+  &:hover .MuiOutlinedInput-notchedOutline {
+    border-color: $color-lavender;
+  }
+
+  .MuiInputAdornment-positionEnd .MuiButtonBase-root {
+    color: $color-text-dim;
+  }
+}
+
+.MuiFormLabel-root {
+  color: $color-text-dim !important;
+}
+
+.MuiAlert-root {
+  border-radius: $border-radius-lg;
+}
+
+.MuiAlert-standardError {
+  background-color: rgba($color-error, 0.1) !important;
+  color: #ff5252 !important;
+}
+
+.MuiAlert-standardWarning {
+  background-color: rgba($color-warning, 0.1) !important;
+  color: #ffa726 !important;
+}
+
+.MuiAlert-standardSuccess {
+  background-color: rgba($color-success, 0.1) !important;
+  color: #66bb6a !important;
+}
+
+.MuiAlert-standardInfo {
+  background-color: rgba($color-info, 0.1) !important;
+  color: #42a5f5 !important;
+}
+
+// ===== BEM CLASSES =====
+
+// Login View
+.login-view {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $color-dark-1 0%, $color-dark-2 100%);
+
+  &__card {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid $color-lavender;
+    border-radius: $border-radius-lg;
+
+    @include responsive-mobile {
+      margin: 0 $spacing-md;
+    }
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: $spacing-xl;
+  }
+
+  &__title {
+    color: $color-text;
+    font-size: $font-size-3xl;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__subtitle {
+    color: $color-yellow;
+    font-weight: $font-weight-bold;
+    letter-spacing: 1px;
+    margin-bottom: $spacing-sm;
+  }
+
+  &__hint {
+    color: $color-text-dim;
+    font-size: $font-size-sm;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+
+  &__input {
+    margin-bottom: $spacing-md;
+  }
+
+  &__button {
+    @include button-primary;
+    width: 100%;
+  }
+}
+
+// Navbar
+.navbar {
+  background-color: $color-dark-2;
+  border-bottom: 1px solid $color-border;
+  padding: 0 $spacing-lg;
+
+  &__content {
+    @include flex-between;
+    height: 64px;
+  }
+
+  &__title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-text;
+    margin-right: $spacing-lg;
+  }
+
+  &__user {
+    @include flex-center;
+    gap: $spacing-md;
+    margin-left: auto;
+  }
+
+  &__user-button {
+    color: $color-text;
+    text-transform: none;
+    font-size: $font-size-base;
+
+    &:hover {
+      background-color: $color-dark-1;
+    }
+  }
+}
+
+// Sidebar
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 64px;
+  width: 280px;
+  height: calc(100vh - 64px);
+  background-color: $color-dark-2;
+  border-right: 1px solid $color-border;
+  overflow-y: auto;
+
+  &__section {
+    padding: $spacing-lg $spacing-md;
+    border-bottom: 1px solid $color-border;
+
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+
+  &__title {
+    color: $color-text-dim;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    margin-bottom: $spacing-md;
+    letter-spacing: 0.5px;
+  }
+
+  &__item {
+    @include flex-between;
+    padding: $spacing-sm $spacing-md;
+    color: $color-text;
+    border-radius: $border-radius-md;
+    cursor: pointer;
+    transition: background-color $transition-normal;
+
+    &:hover {
+      background-color: $color-dark-1;
+    }
+
+    &--active {
+      background-color: $color-lavender;
+      color: $color-dark-1;
+    }
+  }
+
+  &__icon {
+    margin-right: $spacing-md;
+    color: $color-lavender;
+
+    .sidebar__item--active & {
+      color: $color-dark-1;
+    }
+  }
+}
+
+// Task Card
+.task-card {
+  @include card-base;
+  cursor: pointer;
+  margin-bottom: $spacing-md;
+  transition: all $transition-normal;
+
+  &:hover {
+    border-color: $color-lavender;
+    box-shadow: 0 6px 16px rgba(177, 156, 217, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &--dragging {
+    opacity: 0.5;
+    cursor: grabbing;
+  }
+
+  &__header {
+    @include flex-between;
+    margin-bottom: $spacing-md;
+  }
+
+  &__title {
+    color: $color-text;
+    font-weight: $font-weight-bold;
+    flex: 1;
+    word-break: break-word;
+  }
+
+  &__menu {
+    margin-left: $spacing-md;
+  }
+
+  &__description {
+    color: $color-text-dim;
+    font-size: $font-size-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  &__meta {
+    @include flex-center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+    flex-wrap: wrap;
+  }
+
+  &__badge {
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+
+    &--critical {
+      background-color: $color-error;
+      color: white;
+    }
+
+    &--high {
+      background-color: $color-warning;
+      color: white;
+    }
+
+    &--medium {
+      background-color: $color-info;
+      color: white;
+    }
+
+    &--low {
+      background-color: $color-success;
+      color: white;
+    }
+  }
+
+  &__assignee {
+    @include flex-center;
+    gap: $spacing-sm;
+    font-size: $font-size-sm;
+  }
+}
+
+// Board Column
+.board-column {
+  flex: 0 0 300px;
+  min-height: 600px;
+  @include card-base;
+  display: flex;
+  flex-direction: column;
+
+  &__header {
+    @include flex-between;
+    padding-bottom: $spacing-lg;
+    border-bottom: 2px solid transparent;
+    margin-bottom: $spacing-lg;
+
+    &--new {
+      border-color: $color-info;
+    }
+
+    &--active {
+      border-color: $color-warning;
+    }
+
+    &--resolved {
+      border-color: $color-success;
+    }
+
+    &--testing {
+      border-color: $color-peach;
+    }
+
+    &--closed {
+      border-color: $color-salmon;
+    }
+  }
+
+  &__title {
+    color: $color-text;
+    font-weight: $font-weight-bold;
+    @include flex-center;
+    gap: $spacing-sm;
+  }
+
+  &__indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  &__count {
+    background-color: $color-border;
+    color: $color-text;
+    padding: $spacing-xs $spacing-sm;
+    border-radius: $border-radius-sm;
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    margin-left: auto;
+  }
+
+  &__tasks {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  &__empty {
+    @include flex-center;
+    flex: 1;
+    color: $color-text-dim;
+    font-style: italic;
+    min-height: 200px;
+    text-align: center;
+  }
+}
+
+// Task Modal
+.task-modal {
+  &__title {
+    color: $color-text;
+  }
+
+  &__content {
+    color: $color-text;
+  }
+
+  &__label {
+    color: $color-text-dim;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    margin-bottom: $spacing-sm;
+    display: block;
+  }
+
+  &__value {
+    color: $color-text;
+    margin-bottom: $spacing-lg;
+  }
+
+  &__form {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+  }
+}
+
+// Responsive Design
+@include responsive-mobile {
+  .sidebar {
+    display: none;
+  }
+
+  .navbar {
+    &__content {
+      padding: 0 $spacing-md;
+    }
+  }
+
+  .task-card {
+    @include responsive-mobile {
+      &__description {
+        display: none;
+      }
+    }
+  }
+
+  .board-column {
+    flex: 0 0 calc(100% - 16px);
+    min-height: 400px;
+  }
+}
+
+@include responsive-tablet {
+  .board-column {
+    flex: 0 0 calc(50% - 8px);
+  }
+}
